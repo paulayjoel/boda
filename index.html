@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#641f27">
+<title>Paula & Joel · Nuestro gran día</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Rye&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#641f27;--red:#8f3036;--cream:#f7efdf;--paper:#fffaf0;--gold:#c49a52;--ink:#332521;--muted:#78675b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}
+button,input,select,textarea{font:inherit}
+.hero{min-height:100svh;display:grid;place-items:center;padding:35px 18px;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#a64a48 0,#782b32 52%,#481a22 100%);color:var(--cream);text-align:center}
+.hero:before,.hero:after{content:"";position:absolute;inset:15px;border:1px solid rgba(220,183,112,.55);pointer-events:none}
+.hero:after{inset:23px;border:1px dashed rgba(220,183,112,.35)}
+.hero-inner{position:relative;z-index:1;width:min(620px,100%)}
+.eyebrow{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:#e4c78e}
+.hero h1{font-family:"Rye",serif;font-weight:400;font-size:clamp(2rem,7vw,4rem);line-height:1.13;margin:15px 0 8px;text-shadow:0 3px 0 rgba(0,0,0,.14)}
+.hero-sub{font-family:"Cormorant Garamond",serif;font-size:clamp(1.3rem,4vw,2rem);font-style:italic;color:#f0dcb5;margin:0 0 28px}
+.envelope-wrap{height:260px;display:grid;place-items:center;perspective:1000px;margin:12px auto 20px}
+.envelope{position:relative;width:min(340px,82vw);height:210px;cursor:pointer;filter:drop-shadow(0 18px 22px rgba(0,0,0,.28));transition:transform .35s}
+.envelope:hover{transform:translateY(-5px)}
+.env-back{position:absolute;inset:0;background:#e8d6b7;border-radius:5px}
+.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#f4e7ce,#d8c09a);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:3}
+.env-flap{position:absolute;inset:0;background:#f8ecd5;clip-path:polygon(0 0,100% 0,50% 61%);transform-origin:top;transition:transform .8s cubic-bezier(.2,.8,.2,1);z-index:5}
+.letter{position:absolute;left:8%;width:84%;height:83%;bottom:5%;background:#fffaf0;color:var(--wine);display:grid;place-items:center;padding:15px;border:1px solid #d5bd92;transition:transform .8s .15s;z-index:2}
+.letter span{font-family:"Rye",serif;font-size:1.15rem;letter-spacing:.08em}
+.seal{position:absolute;z-index:7;left:50%;top:52%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--wine);border:2px solid #d6b56f;display:grid;place-items:center;color:#f5dfb3;font-family:"Cormorant Garamond",serif;font-size:1.2rem;box-shadow:0 2px 6px #633}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .letter{transform:translateY(-105px);z-index:4}
+.envelope.open .seal{opacity:0;transition:opacity .2s}
+.open-hint{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:#f1dcb7}
+#invitation{display:none}
+#invitation.visible{display:block;animation:appear .9s both}
+@keyframes appear{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.section{padding:76px 20px}
+.paper{max-width:900px;margin:auto;background:var(--paper);padding:clamp(28px,6vw,65px);position:relative;box-shadow:0 12px 40px rgba(70,40,25,.08);text-align:center}
+.paper:before{content:"";position:absolute;inset:12px;border:1px solid #d8c49f;pointer-events:none}
+.kicker{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--red)}
+.names{font-family:"Rye",serif;color:var(--wine);font-size:clamp(2.4rem,8vw,5.4rem);line-height:1.05;margin:18px 0}
+.invite-line{font-family:"Cormorant Garamond",serif;font-size:clamp(1.4rem,4vw,2rem);font-style:italic;margin:12px auto 25px;max-width:650px}
+.date{font-family:"Rye",serif;color:var(--red);font-size:clamp(1.4rem,4vw,2rem);letter-spacing:.08em}
+.details{display:flex;justify-content:center;gap:35px;flex-wrap:wrap;margin:30px 0;color:var(--muted)}
+.details strong{display:block;color:var(--wine);font-family:"Cormorant Garamond",serif;font-size:1.4rem;margin-bottom:4px}
+.divider{width:90px;height:1px;background:var(--gold);margin:28px auto;position:relative}
+.divider:after{content:"✦";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--paper);padding:0 12px;color:var(--gold)}
+.countdown{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:25px 0 8px}
+.timebox{min-width:76px;padding:14px 10px;background:var(--wine);color:var(--cream);border:1px solid var(--gold)}
+.timebox b{display:block;font-family:"Rye",serif;font-size:1.8rem;font-weight:400}
+.timebox small{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:#e7c994}
+.section-title{font-family:"Rye",serif;font-weight:400;color:var(--wine);font-size:clamp(1.7rem,5vw,2.5rem);margin:0 0 12px}
+.location{background:#eadcc3}
+.location-card{max-width:760px;margin:auto;text-align:center;padding:30px}
+.location-card p{color:var(--muted);line-height:1.7}
+.map-link,.submit-btn{display:inline-block;background:var(--wine);color:#fff7e8;text-decoration:none;padding:14px 24px;border:1px solid var(--gold);letter-spacing:.08em;text-transform:uppercase;font-size:.75rem;cursor:pointer;transition:.2s}
+.map-link:hover,.submit-btn:hover{background:#8c3039;transform:translateY(-2px)}
+.form-section{background:#f8f1e5}
+.form-card{max-width:820px;margin:auto;background:var(--paper);padding:clamp(25px,5vw,55px);border:1px solid #dfcfb1;box-shadow:0 10px 35px rgba(70,40,25,.06)}
+.form-intro{text-align:center;color:var(--muted);line-height:1.7;margin-bottom:30px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-size:.8rem;color:var(--wine);font-weight:700}
+input,select,textarea{width:100%;padding:13px 12px;border:1px solid #d9c9ae;background:#fffdf8;color:var(--ink);border-radius:0;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 2px #c49a5222}
+textarea{min-height:105px;resize:vertical}
+.radio-row{display:flex;gap:18px;flex-wrap:wrap;padding:8px 0}
+.radio-row label{font-weight:400;color:var(--ink);display:flex;align-items:center;gap:7px}
+.radio-row input{width:auto;accent-color:var(--wine)}
+.form-note{font-size:.75rem;color:var(--muted);line-height:1.5;margin:18px 0}
+.submit-wrap{text-align:center;margin-top:25px}
+footer{text-align:center;padding:35px 15px;background:var(--wine);color:#ead7b3;font-family:"Cormorant Garamond",serif;font-size:1.3rem}
+.star{color:var(--gold);font-size:1.2rem;letter-spacing:.5em}
+@media(max-width:600px){.section{padding:48px 14px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.details{gap:20px}.envelope-wrap{height:235px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Una invitación muy especial</div>
+    <h1>¡Pasen y vean!</h1>
+    <p class="hero-sub">El espectáculo está a punto de comenzar...</p>
+    <div class="envelope-wrap">
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir invitación">
+        <div class="env-back"></div>
+        <div class="letter"><span>Paula &amp; Joel</span></div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+        <div class="seal">P&nbsp;J</div>
+      </div>
+    </div>
+    <div class="open-hint" id="hint">✦ Haz clic en el sobre para descubrir tu invitación ✦</div>
+  </div>
+</header>
+
+
+<section class="section" id="video-section" style="display:none;background:#f2e7d3">
+  <div class="paper" style="max-width:900px">
+    <div class="kicker">Una sorpresa para vosotros</div>
+    <h2 class="section-title">Antes de que empiece la función...</h2>
+    <p class="invite-line">Tenemos algo que enseñarte.</p>
+    <div style="position:relative;width:100%;aspect-ratio:16/9;background:#24191a;overflow:hidden;border:5px solid #e3d0ad;box-shadow:0 10px 28px #40251f22">
+      <iframe
+        id="wedding-video"
+        src="https://www.youtube-nocookie.com/embed/xeWtNf_Twc4?rel=0&modestbranding=1&playsinline=1"
+        title="Vídeo de Paula y Joel"
+        style="position:absolute;inset:0;width:100%;height:100%;border:0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <p style="color:var(--muted);font-size:.85rem;margin:18px auto">Cuando termines de verlo, descubre todos los detalles de nuestro gran día.</p>
+    <button class="submit-btn" id="reveal-invitation" type="button">Descubrir nuestro gran día ✦</button>
+  </div>
+</section>
+
+<main id="invitation">
+  <section class="section">
+    <div class="paper">
+      <div class="kicker">Señoras y señores, ¡que comience la función!</div>
+      <div class="star">✦ ✧ ✦</div>
+      <h2 class="names">Paula <span style="font-family:'Cormorant Garamond',serif">&amp;</span> Joel</h2>
+      <p class="invite-line">Tenemos el placer de invitarte a compartir con nosotros el día más especial de nuestras vidas.</p>
+      <div class="divider"></div>
+      <div class="date">09 · 10 · 2027</div>
+      <div class="details">
+        <div><strong>Sábado</strong>9 de octubre de 2027</div>
+        <div><strong>12:00 h</strong>¡Que empiece la celebración!</div>
+        <div><strong>Cal Gitanet</strong>Gurb (Vic)</div>
+      </div>
+      <div class="divider"></div>
+      <p class="kicker">La cuenta atrás para nuestro gran día</p>
+      <div class="countdown" id="countdown">
+        <div class="timebox"><b>--</b><small>Días</small></div>
+        <div class="timebox"><b>--</b><small>Horas</small></div>
+        <div class="timebox"><b>--</b><small>Minutos</small></div>
+        <div class="timebox"><b>--</b><small>Segundos</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section location">
+    <div class="location-card">
+      <div class="kicker">El lugar del espectáculo</div>
+      <h2 class="section-title">Cal Gitanet</h2>
+      <p>Nos encontraremos en un lugar muy especial para celebrar juntos este gran día.</p>
+      <p><strong>Gurb (Vic)</strong></p>
+      <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Cal+Gitanet%2C+Gurb%2C+Barcelona" target="_blank" rel="noopener">Ver ubicación en Google Maps ↗</a>
+    </div>
+  </section>
+
+  <section class="section form-section" id="confirmacion">
+    <div class="form-card">
+      <div class="kicker" style="text-align:center">Tu respuesta es parte de la magia</div>
+      <h2 class="section-title" style="text-align:center">Confirma tu asistencia</h2>
+      <p class="form-intro">Ayúdanos a preparar cada detalle. Rellena este pequeño cuestionario antes de la fecha límite que os indicaremos.</p>
+      <form id="rsvp">
+        <div class="form-grid">
+          <div class="field"><label for="nombre">Nombre *</label><input id="nombre" name="nombre" required placeholder="Tu nombre"></div>
+          <div class="field"><label for="apellidos">Apellidos *</label><input id="apellidos" name="apellidos" required placeholder="Tus apellidos"></div>
+          <div class="field full"><label>¿Nos acompañarás? *</label><div class="radio-row">
+            <label><input type="radio" name="asistencia" value="Sí, allí estaré" required> ¡Sí, allí estaré!</label>
+            <label><input type="radio" name="asistencia" value="No podré asistir"> No podré asistir</label>
+          </div></div>
+          <div class="field full"><label for="acompanantes">Nombre y apellidos de tus acompañantes (si los hay)</label><textarea id="acompanantes" name="acompanantes" placeholder="Indica también si hay niños y sus edades, si corresponde"></textarea></div>
+          <div class="field full"><label for="telefono">Teléfono de contacto</label><input id="telefono" name="telefono" type="tel" placeholder="Para cualquier duda de última hora"></div>
+          <div class="field full"><label for="alergias">Alergias o intolerancias alimentarias</label><textarea id="alergias" name="alergias" placeholder="Indica a quién afecta y a qué alimento"></textarea></div>
+          <div class="field"><label for="alimentacion">Preferencia alimentaria</label><select id="alimentacion" name="alimentacion"><option value="Sin preferencia">Sin preferencia</option><option>Vegetariana</option><option>Vegana</option></select></div>
+          <div class="field"><label for="paella">¿Qué paella prefieres?</label><select id="paella" name="paella"><option value="">Selecciona una opción</option><option>Marisco</option><option>Carne</option><option>Verduras</option><option>No comeré paella / otra opción</option></select></div>
+          <div class="field full"><label for="movilidad">¿Necesitas alguna adaptación de movilidad o accesibilidad?</label><input id="movilidad" name="movilidad" placeholder="Cuéntanos qué necesitas (opcional)"></div>
+          <div class="field full"><label for="musica">¡Que no pare la música! ¿Qué canción no puede faltar?</label><input id="musica" name="musica" placeholder="Canción y artista"></div>
+          <div class="field full"><label for="comentarios">¿Algo más que debamos saber?</label><textarea id="comentarios" name="comentarios" placeholder="Cualquier comentario o detalle que quieras compartir..."></textarea></div>
+        </div>
+        <p class="form-note">* Campos obligatorios. Si respondes por varias personas, recuerda indicar los datos y preferencias de cada una en los apartados correspondientes.</p>
+        <div class="submit-wrap"><button class="submit-btn" type="submit">Enviar confirmación ✦</button></div>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><div class="star">✦ ✧ ✦</div>¡Estamos deseando compartir este día contigo!<br><span style="font-size:.9rem">Paula &amp; Joel · 09.10.2027</span></footer>
+<script>
+const envelope=document.getElementById('envelope');
+function openInvite(){
+  if(envelope.classList.contains('open')) return;
+  envelope.classList.add('open');
+  document.getElementById('hint').textContent='¡La función está a punto de comenzar!';
+  setTimeout(()=>{
+    const videoSection=document.getElementById('video-section');
+    videoSection.style.display='block';
+    videoSection.scrollIntoView({behavior:'smooth'});
+  },850);
+}
+document.getElementById('reveal-invitation').addEventListener('click',()=>{
+  document.getElementById('invitation').classList.add('visible');
+  document.getElementById('invitation').scrollIntoView({behavior:'smooth'});
+});
+envelope.addEventListener('click',openInvite);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvite();}});
+const target=new Date('2027-10-09T12:00:00+02:00').getTime();
+function tick(){
+  let diff=Math.max(0,target-Date.now());
+  const units=[86400000,3600000,60000,1000];
+  const vals=units.map(u=>{const v=Math.floor(diff/u);diff-=v*u;return String(v).padStart(2,'0')});
+  document.getElementById('countdown').innerHTML=vals.map((v,i)=>`<div class="timebox"><b>${v}</b><small>${['Días','Horas','Minutos','Segundos'][i]}</small></div>`).join('');
+}
+tick();setInterval(tick,1000);
+document.getElementById('rsvp').addEventListener('submit',e=>{
+  e.preventDefault();
+  alert('¡Gracias! Este es un prototipo visual: el formulario todavía no guarda ni envía las respuestas. En la versión definitiva lo conectaremos a Google Sheets / Drive.');
+});
+</script>
+</body>
+</html>
