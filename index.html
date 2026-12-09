@@ -104,16 +104,18 @@ footer{text-align:center;padding:35px 15px;background:var(--wine);color:#ead7b3;
     <h2 class="section-title">Antes de que empiece la función...</h2>
     <p class="invite-line">Tenemos algo que enseñarte.</p>
     <div style="position:relative;width:100%;aspect-ratio:16/9;background:#24191a;overflow:hidden;border:5px solid #e3d0ad;box-shadow:0 10px 28px #40251f22">
-      <iframe
+      <video
         id="wedding-video"
-        src="https://www.youtube-nocookie.com/embed/xeWtNf_Twc4?rel=0&modestbranding=1&playsinline=1"
-        title="Vídeo de Paula y Joel"
-        style="position:absolute;inset:0;width:100%;height:100%;border:0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen>
-      </iframe>
+        controls
+        playsinline
+        preload="metadata"
+        style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#24191a"
+        aria-label="Vídeo de Paula y Joel">
+        <source src="video/video-boda.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este vídeo. Prueba a actualizarlo o abrir la invitación desde otro navegador.
+      </video>
     </div>
+    <p id="video-playback-note" style="color:var(--muted);font-size:.78rem;margin:10px auto 0" aria-live="polite">Si el vídeo no comienza automáticamente, pulsa reproducir.</p>
     <p style="color:var(--muted);font-size:.85rem;margin:18px auto">Cuando termines de verlo, descubre todos los detalles de nuestro gran día.</p>
     <button class="submit-btn" id="reveal-invitation" type="button">Descubrir nuestro gran día ✦</button>
   </div>
@@ -189,11 +191,18 @@ function openInvite(){
   if(envelope.classList.contains('open')) return;
   envelope.classList.add('open');
   document.getElementById('hint').textContent='¡La función está a punto de comenzar!';
-  setTimeout(()=>{
-    const videoSection=document.getElementById('video-section');
-    videoSection.style.display='block';
-    videoSection.scrollIntoView({behavior:'smooth'});
-  },850);
+  const videoSection=document.getElementById('video-section');
+  const video=document.getElementById('wedding-video');
+  videoSection.style.display='block';
+  videoSection.scrollIntoView({behavior:'smooth'});
+  // El clic en el sobre es una interacción del usuario: intentamos iniciar
+  // el vídeo con sonido. Si el navegador lo bloquea, quedan visibles los controles.
+  const playback=video.play();
+  if(playback && typeof playback.catch==='function'){
+    playback.catch(()=>{
+      document.getElementById('video-playback-note').textContent='Pulsa reproducir para ver el vídeo.';
+    });
+  }
 }
 document.getElementById('reveal-invitation').addEventListener('click',()=>{
   document.getElementById('invitation').classList.add('visible');
