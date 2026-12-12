@@ -75,6 +75,24 @@ textarea{min-height:105px;resize:vertical}
 .submit-wrap{text-align:center;margin-top:25px}
 footer{text-align:center;padding:35px 15px;background:var(--wine);color:#ead7b3;font-family:"Cormorant Garamond",serif;font-size:1.3rem}
 .star{color:var(--gold);font-size:1.2rem;letter-spacing:.5em}
+
+.meal-explainer{margin:28px 0;padding:22px;background:#f1e5d0;border:1px solid #d9c39d;text-align:left;line-height:1.65}
+.meal-explainer p{margin:8px 0;color:var(--ink);font-size:.92rem}
+.attendees-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:32px 0 16px}
+.person-count{white-space:nowrap;color:var(--wine);font-size:.75rem;font-weight:700;background:#efe2ca;border:1px solid #d9c39d;padding:8px 11px}
+.attendee-list{display:grid;gap:16px}
+.attendee-card{border:1px solid #d9c9ae;background:#fffdf8;padding:20px;position:relative;text-align:left}
+.attendee-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #eadfcd}
+.attendee-card-head h4{margin:0;color:var(--wine);font-family:"Cormorant Garamond",serif;font-size:1.35rem}
+.remove-person{border:1px solid #c9aaa0;background:transparent;color:#8f3036;padding:7px 10px;font-size:.72rem;cursor:pointer}
+.attendee-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.attendee-card .field.full{grid-column:1/-1}
+.add-person-btn{width:100%;margin-top:16px;padding:14px;background:transparent;border:1px dashed var(--wine);color:var(--wine);font-weight:700;cursor:pointer}
+.add-person-btn:hover{background:#f4ead9}
+.extra-fields{margin-top:34px;padding-top:24px;border-top:1px solid #dfcfb1}
+.attendees-disabled{opacity:.55}
+@media(max-width:600px){.attendee-grid{grid-template-columns:1fr}.attendee-card .field.full{grid-column:auto}.attendees-heading{align-items:flex-start;flex-direction:column}.attendee-card{padding:15px}}
+
 @media(max-width:600px){.section{padding:48px 14px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.details{gap:20px}.envelope-wrap{height:235px}}
 </style>
 </head>
@@ -160,25 +178,57 @@ footer{text-align:center;padding:35px 15px;background:var(--wine);color:#ead7b3;
     <div class="form-card">
       <div class="kicker" style="text-align:center">Tu respuesta es parte de la magia</div>
       <h2 class="section-title" style="text-align:center">Confirma tu asistencia</h2>
-      <p class="form-intro">Ayúdanos a preparar cada detalle. Rellena este pequeño cuestionario antes de la fecha límite que os indicaremos.</p>
+      <p class="form-intro">Primero, dinos quién eres. Después podrás confirmar quiénes vendréis y completar las preferencias de cada persona.</p>
+
       <form id="rsvp">
+        <h3 class="section-title" style="font-size:1.35rem">Datos de contacto</h3>
         <div class="form-grid">
-          <div class="field"><label for="nombre">Nombre *</label><input id="nombre" name="nombre" required placeholder="Tu nombre"></div>
-          <div class="field"><label for="apellidos">Apellidos *</label><input id="apellidos" name="apellidos" required placeholder="Tus apellidos"></div>
-          <div class="field full"><label>¿Nos acompañarás? *</label><div class="radio-row">
-            <label><input type="radio" name="asistencia" value="Sí, allí estaré" required> ¡Sí, allí estaré!</label>
-            <label><input type="radio" name="asistencia" value="No podré asistir"> No podré asistir</label>
-          </div></div>
-          <div class="field full"><label for="acompanantes">Nombre y apellidos de tus acompañantes (si los hay)</label><textarea id="acompanantes" name="acompanantes" placeholder="Indica también si hay niños y sus edades, si corresponde"></textarea></div>
-          <div class="field full"><label for="telefono">Teléfono de contacto</label><input id="telefono" name="telefono" type="tel" placeholder="Para cualquier duda de última hora"></div>
-          <div class="field full"><label for="alergias">Alergias o intolerancias alimentarias</label><textarea id="alergias" name="alergias" placeholder="Indica a quién afecta y a qué alimento"></textarea></div>
-          <div class="field"><label for="alimentacion">Preferencia alimentaria</label><select id="alimentacion" name="alimentacion"><option value="Sin preferencia">Sin preferencia</option><option>Vegetariana</option><option>Vegana</option></select></div>
-          <div class="field"><label for="paella">¿Qué paella prefieres?</label><select id="paella" name="paella"><option value="">Selecciona una opción</option><option>Marisco</option><option>Carne</option><option>Verduras</option><option>No comeré paella / otra opción</option></select></div>
-          <div class="field full"><label for="movilidad">¿Necesitas alguna adaptación de movilidad o accesibilidad?</label><input id="movilidad" name="movilidad" placeholder="Cuéntanos qué necesitas (opcional)"></div>
-          <div class="field full"><label for="musica">¡Que no pare la música! ¿Qué canción no puede faltar?</label><input id="musica" name="musica" placeholder="Canción y artista"></div>
-          <div class="field full"><label for="comentarios">¿Algo más que debamos saber?</label><textarea id="comentarios" name="comentarios" placeholder="Cualquier comentario o detalle que quieras compartir..."></textarea></div>
+          <div class="field"><label for="nombre">Nombre *</label><input id="nombre" name="nombre" required autocomplete="given-name" placeholder="Tu nombre"></div>
+          <div class="field"><label for="apellidos">Apellidos *</label><input id="apellidos" name="apellidos" required autocomplete="family-name" placeholder="Tus apellidos"></div>
+          <div class="field full"><label for="telefono">Teléfono de contacto *</label><input id="telefono" name="telefono" type="tel" required autocomplete="tel" placeholder="Tu teléfono"></div>
+
+          <div class="field full">
+            <label>¿Nos acompañarás? *</label>
+            <div class="radio-row">
+              <label><input type="radio" name="asistencia" value="Sí, allí estaré" required> ¡Sí, allí estaré!</label>
+              <label><input type="radio" name="asistencia" value="No podré asistir"> No podré asistir</label>
+            </div>
+          </div>
         </div>
-        <p class="form-note">* Campos obligatorios. Si respondes por varias personas, recuerda indicar los datos y preferencias de cada una en los apartados correspondientes.</p>
+
+        <div id="attendees-area">
+          <div class="meal-explainer">
+            <div class="kicker">Una aclaración sobre el menú</div>
+            <h3 class="section-title" style="font-size:1.3rem;margin-top:8px">¿Qué comeremos?</h3>
+            <p>Durante la celebración disfrutaremos de un <strong>catering de aperitivos</strong> y, a continuación, serviremos un <strong>plato principal de arroz tipo paella</strong>. Por eso, necesitamos que nos indiques la preferencia de cada invitado.</p>
+            <p>Para el plato principal podréis escoger entre <strong>paella de verduras (vegetariana)</strong>, <strong>paella de pescado</strong> o <strong>paella de carne (pollo)</strong>.</p>
+          </div>
+
+          <div class="attendees-heading">
+            <div>
+              <h3 class="section-title" style="font-size:1.45rem;margin:0">Personas que asistirán</h3>
+              <p class="form-note" style="margin:6px 0 0">Añade una ficha por cada persona que vendrá a la boda, incluida la persona que está rellenando el formulario.</p>
+            </div>
+            <span class="person-count" id="person-count">0 personas</span>
+          </div>
+
+          <div id="attendee-list" class="attendee-list" aria-live="polite"></div>
+
+          <button type="button" class="add-person-btn" id="add-person">
+            <span aria-hidden="true">＋</span> Añadir otra persona
+          </button>
+        </div>
+
+        <div class="extra-fields">
+          <h3 class="section-title" style="font-size:1.3rem">Un par de detalles más</h3>
+          <div class="form-grid">
+            <div class="field full"><label for="movilidad">¿Necesitáis alguna adaptación de movilidad o accesibilidad?</label><textarea id="movilidad" name="movilidad" placeholder="Cuéntanos qué necesitáis (opcional)"></textarea></div>
+            <div class="field full"><label for="musica">¡Que no pare la música! ¿Qué canción no puede faltar?</label><input id="musica" name="musica" placeholder="Canción y artista"></div>
+            <div class="field full"><label for="comentarios">¿Algo más que debamos saber?</label><textarea id="comentarios" name="comentarios" placeholder="Cualquier comentario o detalle que quieras compartir..."></textarea></div>
+          </div>
+        </div>
+
+        <p class="form-note">Los datos de cada persona se recogerán por separado para poder organizar correctamente el menú y atender las alergias o intolerancias.</p>
         <div class="submit-wrap"><button class="submit-btn" type="submit">Enviar confirmación ✦</button></div>
       </form>
     </div>
@@ -218,9 +268,108 @@ function tick(){
   document.getElementById('countdown').innerHTML=vals.map((v,i)=>`<div class="timebox"><b>${v}</b><small>${['Días','Horas','Minutos','Segundos'][i]}</small></div>`).join('');
 }
 tick();setInterval(tick,1000);
+const attendeeList=document.getElementById('attendee-list');
+const attendeeArea=document.getElementById('attendees-area');
+const addPersonButton=document.getElementById('add-person');
+const personCount=document.getElementById('person-count');
+const attendanceRadios=[...document.querySelectorAll('input[name="asistencia"]')];
+let attendeeId=0;
+
+function updatePersonCount(){
+  const count=attendeeList.querySelectorAll('.attendee-card').length;
+  personCount.textContent=count+(count===1?' persona':' personas');
+}
+function addAttendee(prefill=false){
+  attendeeId++;
+  const card=document.createElement('section');
+  card.className='attendee-card';
+  card.dataset.attendeeId=String(attendeeId);
+  const number=attendeeList.querySelectorAll('.attendee-card').length+1;
+  card.innerHTML=`
+    <div class="attendee-card-head">
+      <h4>Invitado/a ${number}</h4>
+      ${number>1?'<button type="button" class="remove-person" aria-label="Eliminar esta persona">Eliminar</button>':''}
+    </div>
+    <div class="attendee-grid">
+      <div class="field"><label>Nombre *</label><input name="persona_nombre" required autocomplete="off" placeholder="Nombre"></div>
+      <div class="field"><label>Apellidos *</label><input name="persona_apellidos" required autocomplete="off" placeholder="Apellidos"></div>
+      <div class="field">
+        <label>Preferencia alimentaria *</label>
+        <select name="persona_alimentacion" required>
+          <option value="">Selecciona una opción</option>
+          <option value="Sin preferencia">Sin preferencia</option>
+          <option value="Vegetariana">Vegetariana</option>
+          <option value="Vegana">Vegana</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Elección de arroz / paella *</label>
+        <select name="persona_paella" required>
+          <option value="">Selecciona una opción</option>
+          <option value="Verduras (vegetariana)">Verduras (vegetariana)</option>
+          <option value="Pescado">Pescado</option>
+          <option value="Carne (pollo)">Carne (pollo)</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label>Alergias o intolerancias alimentarias</label>
+        <textarea name="persona_alergias" placeholder="Indica si tienes alguna alergia o intolerancia. Si no tienes, puedes dejarlo en blanco."></textarea>
+      </div>
+    </div>`;
+  const remove=card.querySelector('.remove-person');
+  if(remove){
+    remove.addEventListener('click',()=>{
+      card.remove();
+      renumberAttendees();
+      updatePersonCount();
+    });
+  }
+  attendeeList.appendChild(card);
+  updatePersonCount();
+  if(prefill){
+    const first=card.querySelector('[name="persona_nombre"]');
+    const surname=card.querySelector('[name="persona_apellidos"]');
+    const contactName=document.getElementById('nombre');
+    const contactSurname=document.getElementById('apellidos');
+    first.value=contactName.value;
+    surname.value=contactSurname.value;
+    contactName.addEventListener('input',()=>{if(first.dataset.edited!=='true') first.value=contactName.value;});
+    contactSurname.addEventListener('input',()=>{if(surname.dataset.edited!=='true') surname.value=contactSurname.value;});
+    first.addEventListener('input',()=>first.dataset.edited='true');
+    surname.addEventListener('input',()=>surname.dataset.edited='true');
+  }
+}
+function renumberAttendees(){
+  [...attendeeList.querySelectorAll('.attendee-card')].forEach((card,index)=>{
+    card.querySelector('h4').textContent='Invitado/a '+(index+1);
+    const remove=card.querySelector('.remove-person');
+    if(index===0 && remove) remove.remove();
+    if(index>0 && !remove){
+      const button=document.createElement('button');
+      button.type='button';button.className='remove-person';button.textContent='Eliminar';
+      button.addEventListener('click',()=>{card.remove();renumberAttendees();updatePersonCount();});
+      card.querySelector('.attendee-card-head').appendChild(button);
+    }
+  });
+}
+function setAttendance(value){
+  const attending=value==='Sí, allí estaré';
+  attendeeArea.style.display=attending?'block':'none';
+  if(attending && attendeeList.children.length===0) addAttendee(true);
+  if(!attending) attendeeList.innerHTML='';
+  updatePersonCount();
+}
+attendanceRadios.forEach(radio=>radio.addEventListener('change',()=>setAttendance(radio.value)));
+addPersonButton.addEventListener('click',()=>addAttendee(false));
+
 document.getElementById('rsvp').addEventListener('submit',e=>{
   e.preventDefault();
-  alert('¡Gracias! Este es un prototipo visual: el formulario todavía no guarda ni envía las respuestas. En la versión definitiva lo conectaremos a Google Sheets / Drive.');
+  const attendance=document.querySelector('input[name="asistencia"]:checked')?.value;
+  if(attendance==='Sí, allí estaré' && attendeeList.querySelectorAll('.attendee-card').length===0){
+    alert('Añade al menos una persona que vaya a asistir.');
+    return;
+  }
+  alert('¡Gracias! El formulario ya permite registrar individualmente a cada invitado, pero todavía no guarda ni envía las respuestas. En el siguiente paso lo conectaremos a Google Sheets.');
 });
 </script>
 </body>
