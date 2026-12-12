@@ -73,6 +73,8 @@ textarea{min-height:105px;resize:vertical}
 .radio-row input{width:auto;accent-color:var(--wine)}
 .form-note{font-size:.75rem;color:var(--muted);line-height:1.5;margin:18px 0}
 .submit-wrap{text-align:center;margin-top:25px}
+.form-status{display:none;margin:20px auto 0;padding:16px;border:1px solid #c9b68f;background:#fffaf0;color:var(--wine);line-height:1.6;text-align:center}
+.form-status.error{border-color:#b65b5b;color:#8c3039}
 footer{text-align:center;padding:35px 15px;background:var(--wine);color:#ead7b3;font-family:"Cormorant Garamond",serif;font-size:1.3rem}
 .star{color:var(--gold);font-size:1.2rem;letter-spacing:.5em}
 
@@ -229,7 +231,8 @@ footer{text-align:center;padding:35px 15px;background:var(--wine);color:#ead7b3;
         </div>
 
         <p class="form-note">Los datos de cada persona se recogerán por separado para poder organizar correctamente el menú y atender las alergias o intolerancias.</p>
-        <div class="submit-wrap"><button class="submit-btn" type="submit">Enviar confirmación ✦</button></div>
+        <div class="submit-wrap"><button class="submit-btn" id="submit-rsvp" type="submit">Enviar confirmación ✦</button></div>
+        <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
       </form>
     </div>
   </section>
@@ -362,14 +365,82 @@ function setAttendance(value){
 attendanceRadios.forEach(radio=>radio.addEventListener('change',()=>setAttendance(radio.value)));
 addPersonButton.addEventListener('click',()=>addAttendee(false));
 
-document.getElementById('rsvp').addEventListener('submit',e=>{
+const GOOGLE_SCRIPT_URL='https://script.google.com/macros/s/AKfycbz6ipT7VPqegzDJwK8cWz3RV7h6UNNsHR0C0ZWZq82d9p6uJBz-IGyv_n0itInvcXg/exec';
+const rsvpForm=document.getElementById('rsvp');
+const submitButton=document.getElementById('submit-rsvp');
+const formStatus=document.getElementById('form-status');
+
+function showFormStatus(message,isError=false){
+  formStatus.textContent=message;
+  formStatus.classList.toggle('error',isError);
+  formStatus.style.display='block';
+  formStatus.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function getFieldValue(container,name){
+  return container.querySelector(`[name="${name}"]`)?.value?.trim()||'';
+}
+rsvpForm.addEventListener('submit',async e=>{
   e.preventDefault();
+  formStatus.style.display='none';
   const attendance=document.querySelector('input[name="asistencia"]:checked')?.value;
-  if(attendance==='Sí, allí estaré' && attendeeList.querySelectorAll('.attendee-card').length===0){
-    alert('Añade al menos una persona que vaya a asistir.');
+  if(!attendance){
+    showFormStatus('Indica si podrás acompañarnos.',true);
     return;
   }
-  alert('¡Gracias! El formulario ya permite registrar individualmente a cada invitado, pero todavía no guarda ni envía las respuestas. En el siguiente paso lo conectaremos a Google Sheets.');
+  const cards=[...attendeeList.querySelectorAll('.attendee-card')];
+  if(attendance==='Sí, allí estaré' && cards.length===0){
+    showFormStatus('Añade al menos una persona que vaya a asistir.',true);
+    return;
+  }
+  if(!rsvpForm.reportValidity()) return;
+
+  const attendees=attendance==='Sí, allí estaré' ? cards.map(card=>({
+    nombre:getFieldValue(card,'persona_nombre'),
+    apellidos:getFieldValue(card,'persona_apellidos'),
+    alimentacion:getFieldValue(card,'persona_alimentacion'),
+    paella:getFieldValue(card,'persona_paella'),
+    alergias:getFieldValue(card,'persona_alergias')
+  })) : [];
+
+  const payload={
+    groupId:(window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'grupo-'+Date.now()+'-'+Math.random().toString(36).slice(2),
+    contact:{
+      nombre:document.getElementById('nombre').value.trim(),
+      apellidos:document.getElementById('apellidos').value.trim(),
+      telefono:document.getElementById('telefono').value.trim()
+    },
+    attendance:attendance,
+    attendees:attendees,
+    extras:{
+      movilidad:document.getElementById('movilidad').value.trim(),
+      musica:document.getElementById('musica').value.trim(),
+      comentarios:document.getElementById('comentarios').value.trim()
+    }
+  };
+
+  submitButton.disabled=true;
+  submitButton.textContent='Enviando…';
+  try{
+    // text/plain evita la petición CORS preliminar (OPTIONS).
+    // Apps Script recibe el JSON en e.postData.contents.
+    await fetch(GOOGLE_SCRIPT_URL,{
+      method:'POST',
+      mode:'no-cors',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify(payload)
+    });
+    showFormStatus('¡Muchas gracias! Hemos enviado tu confirmación. Nos hace muchísima ilusión compartir este día contigo. ✦');
+    rsvpForm.reset();
+    attendeeList.innerHTML='';
+    attendeeArea.style.display='none';
+    updatePersonCount();
+  }catch(error){
+    console.error('Error enviando la confirmación:',error);
+    showFormStatus('No hemos podido enviar tu respuesta. Comprueba tu conexión e inténtalo de nuevo, por favor.',true);
+  }finally{
+    submitButton.disabled=false;
+    submitButton.textContent='Enviar confirmación ✦';
+  }
 });
 </script>
 </body>
