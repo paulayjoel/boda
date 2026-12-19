@@ -203,7 +203,7 @@ footer{text-align:center;padding:35px 15px;background:var(--wine);color:#ead7b3;
             <div class="kicker">Una aclaración sobre el menú</div>
             <h3 class="section-title" style="font-size:1.3rem;margin-top:8px">¿Qué comeremos?</h3>
             <p>Durante la celebración disfrutaremos de un <strong>catering de aperitivos</strong> y, a continuación, serviremos un <strong>plato principal de arroz tipo paella</strong>. Por eso, necesitamos que nos indiques la preferencia de cada invitado.</p>
-            <p>Para el plato principal podréis escoger entre <strong>paella de verduras (vegetariana)</strong>, <strong>paella de pescado</strong> o <strong>paella de carne (pollo)</strong>.</p>
+            <p>Para el plato principal podréis escoger entre <strong>paella de carne</strong>, <strong>paella de marisco</strong> o <strong>paella de verduras (vegetariana)</strong>. Si se selecciona <strong>Menú Infantil</strong>, no será necesario elegir paella.</p>
           </div>
 
           <div class="attendees-heading">
@@ -310,9 +310,9 @@ function addAttendee(prefill=false){
         <label>Elección de arroz / paella *</label>
         <select name="persona_paella" required>
           <option value="">Selecciona una opción</option>
-          <option value="Verduras (vegetariana)">Verduras (vegetariana)</option>
-          <option value="Pescado">Pescado</option>
-          <option value="Carne (pollo)">Carne (pollo)</option>
+          <option value="Carne">Carne</option>
+          <option value="Marisco">Marisco</option>
+          <option value="Verduras (Vegetariana)">Verduras (Vegetariana)</option>
           <option value="Menú infantil (sin paella)" disabled>Menú infantil (no necesita arroz)</option>
         </select>
         <p class="form-note paella-note" aria-live="polite" style="margin:7px 0 0;display:none">Al seleccionar Menú Infantil, no hace falta elegir arroz o paella.</p>
