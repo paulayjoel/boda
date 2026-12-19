@@ -303,6 +303,7 @@ function addAttendee(prefill=false){
           <option value="Sin preferencia">Sin preferencia</option>
           <option value="Vegetariana">Vegetariana</option>
           <option value="Vegana">Vegana</option>
+          <option value="Menú Infantil">Menú Infantil</option>
         </select>
       </div>
       <div class="field">
@@ -312,7 +313,9 @@ function addAttendee(prefill=false){
           <option value="Verduras (vegetariana)">Verduras (vegetariana)</option>
           <option value="Pescado">Pescado</option>
           <option value="Carne (pollo)">Carne (pollo)</option>
+          <option value="Menú infantil (sin paella)" disabled>Menú infantil (no necesita arroz)</option>
         </select>
+        <p class="form-note paella-note" aria-live="polite" style="margin:7px 0 0;display:none">Al seleccionar Menú Infantil, no hace falta elegir arroz o paella.</p>
       </div>
       <div class="field full">
         <label>Alergias o intolerancias alimentarias</label>
@@ -329,6 +332,21 @@ function addAttendee(prefill=false){
   }
   attendeeList.appendChild(card);
   updatePersonCount();
+
+  // El menú infantil no lleva elección de arroz / paella.
+  const alimentacionSelect=card.querySelector('[name="persona_alimentacion"]');
+  const paellaSelect=card.querySelector('[name="persona_paella"]');
+  const paellaNote=card.querySelector('.paella-note');
+  function updatePaellaForMenu(){
+    const menuInfantil=alimentacionSelect.value==='Menú Infantil';
+    paellaSelect.disabled=menuInfantil;
+    paellaSelect.required=!menuInfantil;
+    paellaSelect.value=menuInfantil?'Menú infantil (sin paella)':'';
+    paellaNote.style.display=menuInfantil?'block':'none';
+  }
+  alimentacionSelect.addEventListener('change',updatePaellaForMenu);
+  updatePaellaForMenu();
+
   if(prefill){
     const first=card.querySelector('[name="persona_nombre"]');
     const surname=card.querySelector('[name="persona_apellidos"]');
